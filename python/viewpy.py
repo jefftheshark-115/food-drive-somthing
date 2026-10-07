@@ -3,7 +3,7 @@ txtFolder_path = Path('txt')
 txtfile_path = txtFolder_path/'inventory.txt'  
 
 
-with open(txtfile_path, 'r+') as invtory:
-    for item in invtory:
+with open(txtfile_path, 'r+') as inventory:
+    for item in inventory:
         print(item.strip())
-invtory.close()
+inventory.close()
