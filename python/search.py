@@ -15,7 +15,7 @@ while t==True:
 
             if item_name.lower() == cleaned_item.lower():
                 
-                print(cleaned_item)
+                print(f"we have {cleaned_item}")
                 b=True
                 t = False
                 break
