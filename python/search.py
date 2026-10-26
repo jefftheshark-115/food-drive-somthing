@@ -10,15 +10,15 @@ while t==True:
     b = False
     with open(txtfile_path, 'r') as inventory:
      
-     for item in inventory:
-            cleaned_item = item.strip()
+        for line_num, item in enumerate(inventory, start=1):
+          cleaned_item = item.strip()
+          if line_num % 2 != 0:
+             if cleaned_item == item_name:
 
-            if item_name.lower() == cleaned_item.lower():
-                
-                print(f"we have {cleaned_item}")
-                b=True
-                t = False
-                break
+                 print(f"we have {cleaned_item}")
+                 t = False
+                 b = True
+                 break
                 
     if not b:
          print(f"{item_name} is not in the inventory.")
