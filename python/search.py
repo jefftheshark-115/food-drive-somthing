@@ -12,10 +12,11 @@ while t==True:
      
         for line_num, item in enumerate(inventory, start=1):
           cleaned_item = item.strip()
-          if line_num % 2 != 0:
+          if line_num % 2 == 0:
              if cleaned_item == item_name:
+                 point = str(inventory.readline()).strip()
 
-                 print(f"we have {cleaned_item}")
+                 print(f"we have {cleaned_item} worth {point}")
                  t = False
                  b = True
                  break
