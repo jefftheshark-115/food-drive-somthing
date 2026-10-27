@@ -17,9 +17,16 @@ while t==True:
                  point = str(inventory.readline()).strip()
 
                  print(f"we have {cleaned_item} worth {point}")
-                 t = False
+
                  b = True
-                 break
+                 print ("enter basket to add, enter exit to exit")
+                 if input() == 'basket':
+                     with open('txt/basket.txt', 'a') as basket:
+                         basket.write(f"{cleaned_item}\n{point}\n")
+                     print(f"{cleaned_item} has been added to your basket")
+                     t = False
+                 if input() == 'exit':
+                     break
                 
     if not b:
          print(f"{item_name} is not in the inventory.")

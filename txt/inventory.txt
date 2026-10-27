@@ -1,4 +1,4 @@
-Basket items (1 of each per basket):
+
 Frozen Ham 
 (50 Points), 
 Frozen Turkey 
@@ -47,7 +47,6 @@ Cooking Oil
 (8 Points), 
 Mac n Cheese 
 (2 Points).
-Pantry-only (not in baskets):
 Canned Meats 
 (10 Points), 
 Peanut Butter 
