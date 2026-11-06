@@ -1,59 +1,58 @@
-
-Frozen Ham 
-(50 Points), 
-Frozen Turkey 
-(50 Points), 
-Canned Yams 
-(5 Points), 
-Canned Corn 
-(5 Points), 
-Canned Green beans 
-(5  Points), 
-Canned Carrots 
-(5  Points), 
-Canned Peas 
-(5 Points), 
-Canned Fruit 
-(5 Points), 
-Canned Pumpkin 
-(5 Points), 
-Canned Milk 
-(5 Points), 
-Instant Mashed Potatoes 
-(8 Points), 
-Potatoes 
-(5 Points), 
-Sugar 
-(15 Points),
-Flour 
-(10 Points), 
-Cranberry Sauce 
-(5 Points), 
-Pie Crust 
-(8 Points), 
-Pie Filling 
-(5 Points), 
-Stuffing Mix 
-(10 Points), 
-Gravy Mix 
-(1 Points), 
-Bread mix 
-(5 Points), 
-Cookie Mix 
-(5 Points), 
-Cake Mix and Icing 
-(5 Points), 
-Cooking Oil 
-(8 Points), 
-Mac n Cheese 
-(2 Points).
-Canned Meats 
-(10 Points), 
-Peanut Butter 
-(8 Points), 
-Boxed Meal Kits 
-(5 Points), 
-Canned Soup 
-(5 Points), 
-Quick Meals 
-(1 Points).
+Frozen Ham, 
+50
+Frozen Chicken, 
+50
+Canned Yams, 
+5
+Canned Corn, 
+5
+Canned Green beans, 
+5
+Canned Carrots, 
+5
+Canned Peas, 
+5
+Canned Fruit, 
+5
+Canned Pumpkin, 
+5
+Canned Milk, 
+5
+Instant Mashed Potatoes, 
+8
+Potatoes, 
+5
+Sugar, 
+15
+Flour, 
+10
+Cranberry Sauce, 
+5
+Pie Crust, 
+8
+Pie Filling, 
+5
+Stuffing Mix, 
+10
+Gravy Mix, 
+1
+Bread mix, 
+5
+Cookie Mix, 
+5
+Cake Mix and Icing, 
+5
+Cooking Oil, 
+8
+Mac n Cheese, 
+2
+Canned Meats, 
+10
+Peanut Butter, 
+8
+Boxed Meal Kits, 
+5
+Canned Soup, 
+5
+Quick Meals, 
+1

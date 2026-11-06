@@ -14,7 +14,7 @@ while t==True:
           
           cleaned_item = item.strip()
 
-          if line_num % 2 == 0:#cheacks the even lines in the inventory file which are the item names
+          if line_num % 2 != 0:#cheacks the odd lines in the inventory file which are the item names
              
              if cleaned_item.lower() == item_name.lower():#cheacks if the item name entered by the user is in the inventory file and lowers the case of both the item name and the input to make it case insensitive
                  
