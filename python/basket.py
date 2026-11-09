@@ -1,5 +1,9 @@
-t = True  
+t = True 
+"""this is the file that allows the user to search for and input items into their basket. 
+it also allows the user to see what they have in their basket and the total cost of the items in their basket
+it will also udate the transactions file with the items in the basket and the total cost of the items in the basket when the user exits the program"""
 from pathlib import Path
+from datetime import datetime
 txtFolder_path = Path('txt')
 txtiventory_path = txtFolder_path/'inventory.txt'
 txtfile_path = txtFolder_path/'basket.txt' 
@@ -26,6 +30,27 @@ while t==True:
                         total_cost += float(numbers_lines)
 
             print(f"Total Cost: {total_cost}")
+            print("do you want to buy these items? (yes/no)")
+            buy_input = input().lower()
+            if buy_input == 'yes':
+                with open('txt/transactions.txt', 'a') as transactions:
+                    with open(txtfile_path, 'r') as basket:
+                        for line in basket:
+                            transactions.write(line)
+                            
+                           
+                    transactions.write(f"Total Cost: {total_cost}\n")
+                    transactions.write(f"Date: {datetime.now()}\n")
+                print("thank you for your purchase!")
+                t = False
+                break
+            elif buy_input == 'no':
+                print("do you want to continue shopping? (yes/no)")
+                if input().lower() == 'no':
+                    t = False
+                    break
+                elif input().lower() == 'yes':
+                    continue
 
 
 

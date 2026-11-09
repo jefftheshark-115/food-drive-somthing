@@ -1,58 +1,78 @@
-Frozen Ham, 
+Frozen Ham 
 50
-Frozen Chicken, 
+Frozen Chicken 
 50
-Canned Yams, 
+Canned Yams 
 5
-Canned Corn, 
+Canned Corn 
 5
-Canned Green beans, 
+Canned Green beans 
 5
-Canned Carrots, 
+Canned Carrots 
 5
-Canned Peas, 
+Canned Peas 
 5
-Canned Fruit, 
+Canned Fruit 
 5
-Canned Pumpkin, 
+Canned Pumpkin 
 5
-Canned Milk, 
+Canned Milk 
 5
-Instant Mashed Potatoes, 
+Instant Mashed Potatoes 
 8
-Potatoes, 
+Potatoes 
 5
-Sugar, 
+Sugar 
 15
-Flour, 
+Flour 
 10
-Cranberry Sauce, 
+Cranberry Sauce 
 5
-Pie Crust, 
+Pie Crust 
 8
-Pie Filling, 
+Pie Filling 
 5
-Stuffing Mix, 
+Stuffing Mix 
 10
-Gravy Mix, 
+Gravy Mix 
 1
-Bread mix, 
+Bread mix 
 5
-Cookie Mix, 
+Cookie Mix 
 5
-Cake Mix and Icing, 
+Cake Mix and Icing 
 5
-Cooking Oil, 
+Cooking Oil 
 8
-Mac n Cheese, 
+Mac n Cheese 
 2
-Canned Meats, 
+Canned Meats 
 10
-Peanut Butter, 
+Peanut Butter 
 8
-Boxed Meal Kits, 
+Boxed Meal Kits 
 5
-Canned Soup, 
+Canned Soup 
 5
-Quick Meals, 
+Quick Meals 
+1
+Quick Meals
+1
+Quick Meals
+1
+Quick Meals
+1
+Quick Meals
+1
+Quick Meals
+1
+Quick Meals
+1
+Quick Meals
+1
+Quick Meals
+1
+Quick Meals
+1
+Quick Meals
 1
