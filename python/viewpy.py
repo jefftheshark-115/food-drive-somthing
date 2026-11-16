@@ -1,3 +1,5 @@
+"""this is a file that lets you view the items in the inventory and their prices and if you want to add them to your basket or exit the view file
+"""
 from pathlib import Path
 txtFolder_path = Path('txt')
 txtfile_path = txtFolder_path/'inventory.txt'  

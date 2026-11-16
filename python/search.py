@@ -1,4 +1,5 @@
 t = True  
+""""this is the search file it lets you search for an item in the inventory and if we have it in stock it will let you know the price of the item and if you want to add it to your basket or exit the search file. if we don't have it in stock it will let you know and ask if you want to see what items we have in stock"""
 from pathlib import Path
 txtFolder_path = Path('txt')
 txtfile_path = txtFolder_path/'inventory.txt'  

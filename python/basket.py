@@ -2,6 +2,7 @@ t = True
 """this is the file that allows the user to search for and input items into their basket. 
 it also allows the user to see what they have in their basket and the total cost of the items in their basket
 it will also udate the transactions file with the items in the basket and the total cost of the items in the basket when the user exits the program"""
+from collections import Counter
 from pathlib import Path
 from datetime import datetime
 txtFolder_path = Path('txt')
@@ -10,47 +11,74 @@ txtfile_path = txtFolder_path/'basket.txt'
 while t==True:
     print('type "see basket" to see what you have in your basket')
     print('type "add item" to add an item to your basket')
+    print('type "tab" to see the top 5 and bottom 5 amounts of items in your basket')
+    print('type "remove items" or "remove" to remove all items from your basket')
     before_if_else_input = input().lower()
 
     if before_if_else_input == 'see basket':
-        line_count = 0
+
 
         with open(txtfile_path, 'r') as basket:
-            for line in basket:
-                line_count += 1
-                if line_count % 2 != 0:
-                    print(f"cost: {line.strip()}")
-                else:
-                    print(f"item: {line.strip()}")
+            lines = basket.read().splitlines()
+                    
+            items = lines[0::2]  # Get every first line starting from the second line (index 0)
+
+            item_counts = Counter(items)
+
+            item_costs = lines[1::2]  # Get every second line starting from the first line (index 1)
+
+            duplicates_distribution_items = {item: count for item, count in item_counts.items() if count > 0}
+            duplicates_distribution_costs = {item: cost for item, cost in zip(items, item_costs) if item in duplicates_distribution_items}
+            duplicates_distribution_combined = {item: {'count': duplicates_distribution_items[item], 'cost': duplicates_distribution_costs[item]} for item in duplicates_distribution_items} # combines the two dictionaries into one dictionary with the item name as the key and a dictionary with the count and cost as the value
+
+            print(duplicates_distribution_combined)#tells you what items you have and the amount and cost of each item in your basket
+
             total_cost = 0
             with open(txtfile_path, 'r') as basket:
                 for line_num, line in enumerate(basket, start=1):
                     if line_num % 2 == 0:
                         numbers_lines = line.strip()
                         total_cost += float(numbers_lines)
-
+                        
             print(f"Total Cost: {total_cost}")
             print("do you want to buy these items? (yes/no)")
             buy_input = input().lower()
             if buy_input == 'yes':
                 with open('txt/transactions.txt', 'a') as transactions:
                     with open(txtfile_path, 'r') as basket:
-                        for line in basket:
-                            transactions.write(line)
+                                    lines = basket.read().splitlines()
+                    
+                                    items = lines[0::2] 
+
+                                    item_counts = Counter(items)
+
+                                    item_costs = lines[1::2] 
+
+                                    duplicates_distribution_items = {item: count for item, count in item_counts.items() if count > 0}
+                                    duplicates_distribution_costs = {item: cost for item, cost in zip(items, item_costs) if item in duplicates_distribution_items}
+                                    duplicates_distribution_combined = {item: {'count': duplicates_distribution_items[item], 'cost': duplicates_distribution_costs[item]} for item in duplicates_distribution_items}
+
+                    transactions.write(f"Items Purchased: {duplicates_distribution_combined}\n")
                             
                            
                     transactions.write(f"Total Cost: {total_cost}\n")
-                    transactions.write(f"Date: {datetime.now()}\n")
+                    transactions.write(f"Date: {datetime.now().strftime('%Y-%m-%d %I:%M %p')}\n")
                 print("thank you for your purchase!")
                 t = False
                 break
             elif buy_input == 'no':
                 print("do you want to continue shopping? (yes/no)")
-                if input().lower() == 'no':
+                continue_shopping_input = input().lower()
+                if continue_shopping_input == 'no':
                     t = False
                     break
-                elif input().lower() == 'yes':
+                elif continue_shopping_input == 'yes':
                     continue
+
+    elif before_if_else_input == 'remove items' or before_if_else_input == 'remove item' or before_if_else_input == 'remove':
+            with open(txtfile_path, 'w') as basket:
+                basket.write('')
+            
 
 
 
@@ -102,8 +130,7 @@ while t==True:
                      print("do you want to add another item to your basket? (yes/no)")
                      if_add_another_item = input().strip().lower()
                      if if_add_another_item == 'no':
-                         t = False
-                         break
+                         continue 
                      elif if_add_another_item == 'yes':
                          continue
 
@@ -116,6 +143,7 @@ while t==True:
                       break
                  elif if_continue_shopping == 'yes':
                       continue
+                 
          else:
               
               print(f"{item_name} is not in the inventory.")
@@ -146,6 +174,33 @@ while t==True:
                       break
                     elif input().strip().lower() == 'yes':
                       continue
+    elif before_if_else_input == 'tab':
+        with open(txtfile_path, 'r') as basket:
+            lines = basket.read().splitlines()
+                    
+            items = lines[0::2]  # Get every first line starting from the second line (index 0)
+
+            item_counts = Counter(items)
+
+            item_costs = lines[1::2]  # Get every second line starting from the first line (index 1)
+
+            duplicates_distribution_items = {item: count for item, count in item_counts.items() if count > 0}
+            duplicates_distribution_costs = {item: cost for item, cost in zip(items, item_costs) if item in duplicates_distribution_items}
+            duplicates_distribution_combined = {item: {'count': duplicates_distribution_items[item], 'cost': duplicates_distribution_costs[item]} for item in duplicates_distribution_items} # combines the two dictionaries into one dictionary with the item name as the key and a dictionary with the count and cost as the value
+
+            sorted_items = sorted(duplicates_distribution_combined.items(), key=lambda x: x[1]['count'], reverse=True)
+            
+            top_5_items = sorted_items[:5]
+            bottom_5_items = sorted_items[-5:]
+
+            print("Top 5 Items:")
+            for item, data in top_5_items:
+                print(f"{item}: Count: {data['count']}, Cost: {data['cost']}")
+
+            print("\nBottom 5 Items:")
+            for item, data in bottom_5_items:
+                print(f"{item}: Count: {data['count']}, Cost: {data['cost']}")
+    
 
        
 
