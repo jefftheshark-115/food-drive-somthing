@@ -33,10 +33,10 @@ while c==True:
 
     
 
-    print ('enter view to see current inventory')
-    print ('enter search to search for an item in the inventory')
-    print ('enter basket to add/buy/see items in your basket')
-    print ('enter end to exit the program')
+    print ('enter "view" to see current inventory')
+    print ('enter "search" to search for an item in the inventory')
+    print ('enter "basket" to add/buy/see items in your basket')
+    print ('enter "end" to end the program')
 
     user_input = input().lower()
 
@@ -51,6 +51,6 @@ while c==True:
     if user_input == 'view':
       print('')
       from viewpy import *
-      
+
     if user_input == 'end':
         c = False
