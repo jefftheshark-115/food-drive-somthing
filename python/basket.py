@@ -13,6 +13,7 @@ while t==True:
     print('type "add item" to add an item to your basket')
     print('type "tab" to see the top 5 and bottom 5 amounts of items in your basket')
     print('type "remove items" or "remove" to remove all items from your basket')
+    print('type "exit" to go back to the main menu')
     before_if_else_input = input().lower()
 
     if before_if_else_input == 'see basket':
@@ -174,6 +175,8 @@ while t==True:
                       break
                     elif input().strip().lower() == 'yes':
                       continue
+
+
     elif before_if_else_input == 'tab':
         with open(txtfile_path, 'r') as basket:
             lines = basket.read().splitlines()
@@ -200,6 +203,10 @@ while t==True:
             print("\nBottom 5 Items:")
             for item, data in bottom_5_items:
                 print(f"{item}: Count: {data['count']}, Cost: {data['cost']}")
+    elif before_if_else_input == 'exit':
+        t = False
+        print("")
+        break
     
 
        

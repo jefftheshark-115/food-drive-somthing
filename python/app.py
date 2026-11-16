@@ -51,6 +51,6 @@ while c==True:
     if user_input == 'view':
       print('')
       from viewpy import *
-      print('')
+      
     if user_input == 'end':
         c = False
