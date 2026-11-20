@@ -41,7 +41,7 @@ while t==True:
                         numbers_lines = line.strip()
                         total_cost += float(numbers_lines)
                         
-            print(f"Total Cost: {total_cost}")
+            print(f"Total Cost: {total_cost}$")
             print("do you want to buy these items? (yes/no)")
             buy_input = input().lower()
             if buy_input == 'yes':
@@ -62,7 +62,7 @@ while t==True:
                     transactions.write(f"Items Purchased: {duplicates_distribution_combined}\n")
                             
                            
-                    transactions.write(f"Total Cost: {total_cost}\n")
+                    transactions.write(f"Total Cost: {total_cost}$\n")
                     transactions.write(f"Date: {datetime.now().strftime('%Y-%m-%d %I:%M %p')}\n")
                 print("thank you for your purchase!")
                 t = False
@@ -95,48 +95,89 @@ while t==True:
        is_item_line = True
 
        with open(txtiventory_path, 'r') as inventory:
-        
+         lin = [line.strip() for line in inventory.read().splitlines() if line.strip()]
+
+         items = lin[0::3]
+         costs = lin[1::3]
+         items_that_inventory_has = lin[2::3]
        
 
-         for line in (inventory):
-          
-           cleaned_line = line.strip()
+         for i, (current_stock_item, current_stock_cost, stock_qty) in enumerate(zip(items, costs, items_that_inventory_has)):
+           if item_name == current_stock_item.lower():
+            available_stock = int(stock_qty)
+            matched_index = i
 
-           if not cleaned_line:
-               continue
-
-           if is_item_line:
-              current_stock_item = cleaned_line
-              is_item_line = False
-           else:
-              current_stock_cost = cleaned_line
-              is_item_line = True
-
-              if item_name == current_stock_item.strip().lower():
-                  item_found = True
-                  break
+            if available_stock > 0:
+              print(f"{current_stock_item} is in stock ({available_stock} available) for {current_stock_cost} $.")
+              item_found = True
+            else:
+              print(f"Sorry, {current_stock_item} is out of stock.")
+            break
+            
 
          if item_found == True:
              
-             print(f"{current_stock_item} is in stock! do you want to add it? (yes/no)")
-             if input().strip().lower() == 'yes':
+             print("do you want to add it? (yes/no)")
+             add_item_input = input().strip().lower()
+             if add_item_input == 'yes':
                  print("how many would you like to add? (enter a number)")
                  quantity = int(input().strip())
 
-                 with open(txtfile_path, 'a') as basket:
-                     
-                     for _ in range(quantity):
-                         
-                            basket.write(f"{current_stock_item}\n{current_stock_cost}\n")
-                     print("do you want to add another item to your basket? (yes/no)")
-                     if_add_another_item = input().strip().lower()
-                     if if_add_another_item == 'no':
-                         continue 
-                     elif if_add_another_item == 'yes':
-                         continue
+                 if quantity <= available_stock:
+
+                    with open(txtfile_path, 'a') as basket:
+                       for _ in range(quantity):
+                             basket.write(f"{current_stock_item}\n{current_stock_cost}\n")
+                    new_stock = available_stock - quantity
+                    lin[(matched_index * 3) + 2] = str(new_stock)
+                    with open(txtiventory_path, 'w') as inventory:
+                        for line in lin:
+                         inventory.write(f"{line}\n")
 
 
-             elif input().strip().lower() == '0':
+
+                    print("do you want to add another item to your basket? (yes/no)")
+                    if_add_another_item = input().strip().lower()
+                    if if_add_another_item == 'no':
+                      continue 
+                    elif if_add_another_item == 'yes':
+                      continue
+
+
+                       
+                 else:
+                     print(f"we only have {available_stock} {current_stock_item}")
+                     print("do you want to see the items and stock we have? (yes/no)")
+                     stock_items_we_have = input().strip().lower()
+                     if stock_items_we_have == 'yes':
+                        try:
+                         from viewpy import *
+                        except ImportError:
+                            print("Could not load viewpy library.")
+                            break
+                 
+                     elif stock_items_we_have == 'no':
+                        print("do you want to continue shopping? (yes/no)")
+
+                        else_continue_shoping_stock = input().strip().lower()
+
+                        if else_continue_shoping_stock == 'no':
+                         t = False
+                         break
+                        elif else_continue_shoping_stock == 'yes':
+                              continue
+                    
+                     else:  
+                         print("not a valid input, do you want to continue shopping? (yes/no)")
+                         not_valid_input = input().strip().lower()
+                         if not_valid_input == 'no':
+                               t = False
+                               break
+                         elif not_valid_input == 'yes':
+                               continue
+
+
+             elif add_item_input == 'no':
                  print("do you want to continue shopping? (yes/no)")
                  if_continue_shopping = input().strip().lower()
                  if if_continue_shopping == 'no':
@@ -147,8 +188,7 @@ while t==True:
                  
          else:
               
-              print(f"{item_name} is not in the inventory.")
-              print("do you want to check what items we have in stock? (yes/no)")
+              print("do you want to see the items and stock we have? (yes/no)")
               something = input().strip().lower()
               if something == 'yes':
                  try:
@@ -170,10 +210,11 @@ while t==True:
                     
               else:  
                     print("not a valid input, do you want to continue shopping? (yes/no)")
-                    if input().strip().lower() == 'no':
+                    not_valid = input().strip().lower()
+                    if not_valid == 'no':
                       t = False
                       break
-                    elif input().strip().lower() == 'yes':
+                    elif not_valid == 'yes':
                       continue
 
 
@@ -198,11 +239,11 @@ while t==True:
 
             print("Top 5 Items:")
             for item, data in top_5_items:
-                print(f"{item}: Count: {data['count']}, Cost: {data['cost']}")
+                print(f"{item}: Count: {data['count']}, Cost: {data['cost']}$")
 
             print("\nBottom 5 Items:")
             for item, data in bottom_5_items:
-                print(f"{item}: Count: {data['count']}, Cost: {data['cost']}")
+                print(f"{item}: Count: {data['count']}, Cost: {data['cost']}$")
     elif before_if_else_input == 'exit':
         t = False
         print("")
